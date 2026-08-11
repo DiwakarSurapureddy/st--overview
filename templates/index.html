@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Data</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f2f4f7;
+      --text: #0d0e0d;
+      --card: #ffffff;
+      --muted: #6b6f76;
+      --accent: #e66f14;
+      --shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg);
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      padding: 0;
+      color: var(--text);
+    }
+
+    header {
+      background: #0d0e0d;
+      color: #f7f7f7;
+      padding: 18px 24px;
+      text-align: center;
+      letter-spacing: 0.3px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 24px;
+      padding: 28px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .menu-card {
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 18px 14px;
+      height: fit-content;
+    }
+
+    .menu-title {
+      margin: 6px 10px 14px;
+      font-size: 18px;
+      color: var(--muted);
+    }
+
+    ul.menu {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    ul.menu li {
+      list-style: none;
+    }
+
+    ul.menu li a {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 8px 12px;
+      border-radius: 16px;
+      text-decoration: none;
+      color: var(--text);
+      position: relative;
+      overflow: hidden;
+      border: 2px solid #fff;
+      background: #fff;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    ul.menu li a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16);
+    }
+
+    ul.menu li a:before {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #f00;
+      transition: 0.5s;
+      z-index: 1;
+    }
+
+    ul.menu li a:hover:before {
+      top: 0;
+    }
+
+    ul.menu li:nth-child(1) a:before {
+      background: #3b5999;
+    }
+
+    ul.menu li:nth-child(2) a:before {
+      background: #55acee;
+    }
+
+    ul.menu li:nth-child(3) a:before {
+      background: #0077b5;
+    }
+
+    ul.menu li:nth-child(4) a:before {
+      background: #dd4b39;
+    }
+
+    ul.menu li a .menu-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      position: relative;
+      z-index: 2;
+      transition: 0.5s;
+      color: #262626;
+    }
+
+    ul.menu li a:hover .menu-icon {
+      color: #fff;
+      transform: rotateY(360deg);
+    }
+
+    ul.menu li a .menu-title {
+      font-weight: 600;
+      position: relative;
+      z-index: 2;
+      color: #262626;
+      transition: 0.5s;
+    }
+
+    ul.menu li a:hover .menu-title {
+      color: #fff;
+    }
+
+    ul.menu li.active a {
+      outline: 3px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .content {
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 24px;
+      min-height: 540px;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .search-section {
+      margin: 14px 0 20px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 12px;
+      border: 1px solid #d4d7db;
+      border-radius: 8px;
+    }
+
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      background-color: var(--accent);
+      color: white;
+      cursor: pointer;
+      font-weight: 600;
+      font-family: "Poppins", sans-serif;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    .result {
+      margin-top: 16px;
+      padding: 16px;
+      background: #e9f5e9;
+      border: 1px solid #cdd8cd;
+      border-radius: 8px;
+      display: none;
+    }
+
+    .result h3 {
+      margin-top: 0;
+    }
+
+    .result-item {
+      margin: 8px 0;
+      padding: 8px;
+      background: #fff;
+      border-radius: 6px;
+    }
+
+    .error {
+      background-color: #f8d7da !important;
+      border: 1px solid #f5c6cb !important;
+      color: #721c24;
+    }
+
+    .loading {
+      text-align: center;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .all-students {
+      margin-top: 18px;
+      padding: 16px;
+      background: #f7f7f7;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    .hero-card {
+      background: #f9fafb;
+      border: 1px solid #e2e5e9;
+      padding: 18px;
+      border-radius: 14px;
+    }
+
+    .hero h2 {
+      margin: 0 0 10px 0;
+      font-size: 26px;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .student-photo {
+      width: 100%;
+      border-radius: 16px;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+      border: 4px solid #fff;
+      object-fit: cover;
+      min-height: 220px;
+    }
+
+    .info-grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .info-card {
+      background: #ffffff;
+      border: 1px solid #e2e5e9;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .info-card h3 {
+      margin: 0 0 8px 0;
+      font-size: 16px;
+      color: var(--text);
+    }
+
+    .info-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .quick-actions {
+      margin-top: 20px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .quick-actions button {
+      background: #2f80ed;
+    }
+
+    .quick-actions button.secondary {
+      background: #111827;
+    }
+
+    .quick-actions button:hover {
+      background: #1b66c9;
+    }
+
+    .quick-actions button.secondary:hover {
+      background: #0b0f1a;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: left;
+    }
+
+    th {
+      background: #f0f0f0;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+        padding: 18px;
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    h1 {
+      font-size: 28px;
+      color: red;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>STUDENT DATA OVERVIEW</h1>
+  </header>
+
+  <div class="layout">
+    <aside class="menu-card">
+      <div class="menu-title">Menu</div>
+      <ul class="menu" id="menu">
+        <li data-target="home" class="active">
+          <a href="#">
+            <span class="menu-icon"><ion-icon name="home-outline"></ion-icon></span>
+            <span class="menu-title">Home</span>
+          </a>
+        </li>
+        <li data-target="find">
+          <a href="#">
+            <span class="menu-icon"><ion-icon name="search-outline"></ion-icon></span>
+            <span class="menu-title">Find Student</span>
+          </a>
+        </li>
+        <li data-target="all">
+          <a href="#">
+            <span class="menu-icon"><ion-icon name="people-outline"></ion-icon></span>
+            <span class="menu-title">All Students</span>
+          </a>
+        </li>
+        <li data-target="add">
+          <a href="#">
+            <span class="menu-icon"><ion-icon name="person-add-outline"></ion-icon></span>
+            <span class="menu-title">Add Student</span>
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <section id="home" class="section active">
+        <div class="hero">
+          <div class="hero-card">
+            <h2>Welcome</h2>
+            <p>Use the menu to view student data, search by roll number, add a new student, and track weekly attendance with accurate percentages.</p>
+            <div class="quick-actions">
+              <button onclick="document.querySelector('[data-target=&quot;find&quot;]').click()">Find Student</button>
+              <button class="secondary" onclick="document.querySelector('[data-target=&quot;add&quot;]').click()">Add Student</button>
+            </div>
+          </div>
+          <img class="student-photo" src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=900&q=80" alt="Student profile">
+        </div>
+        <div class="info-grid">
+          <div class="info-card">
+            <h3>Centralized Records</h3>
+            <p>All student profiles, marks, and attendance are stored in MongoDB for quick access and reliable history.</p>
+          </div>
+          <div class="info-card">
+            <h3>Weekly Attendance</h3>
+            <p>Track the last 7 days of attendance with accurate percentage calculation and easy corrections.</p>
+          </div>
+          <div class="info-card">
+            <h3>Performance Summary</h3>
+            <p>Get total, average, and grade instantly for every student with a clean summary view.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="find" class="section">
+        <h2>Find Student Details</h2>
+        <div class="search-section">
+          <input type="text" id="studentId" placeholder="Enter Student Roll Number">
+          <button onclick="findStudent()">Search</button>
+        </div>
+        <div id="result" class="result"></div>
+      </section>
+
+      <section id="all" class="section">
+        <h2>Student Data</h2>
+        <div class="all-students">
+          <div id="allStudents" class="loading">Loading...</div>
+        </div>
+      </section>
+
+      <section id="add" class="section">
+        <h2>Add Student</h2>
+        <p>Go to the add student page to save new data.</p>
+        <button onclick="window.location.href='/add-student'">Add Student Details</button>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function findStudent() {
+      const roll = document.getElementById('studentId').value.trim();
+      const resultDiv = document.getElementById('result');
+
+      if (!roll) {
+        resultDiv.style.display = 'block';
+        resultDiv.className = 'result error';
+        resultDiv.innerHTML = '<strong>âŒ Error:</strong> Please enter a Student Roll Number.';
+        return;
+      }
+
+      resultDiv.innerHTML = '<div class="loading">Searching...</div>';
+      resultDiv.style.display = 'block';
+
+      fetch(`/api/student/${encodeURIComponent(roll)}`)
+        .then(response => response.json())
+        .then(data => {
+          if (data.found) {
+            let subjectsHtml = '<strong>Subjects & Marks:</strong><br>';
+            for (const [subject, marks] of Object.entries(data.subjects)) {
+              subjectsHtml += `<div>${subject}: ${marks}</div>`;
+            }
+
+            const weeklyEntries = data.weekly_attendance || [];
+            let weeklyHtml = '<strong>Weekly Attendance (Last 7 Days):</strong><br>';
+            weeklyEntries.forEach(entry => {
+              const status = entry.status ? entry.status : 'Not Marked';
+              weeklyHtml += `<div>${entry.date}: ${status}</div>`;
+            });
+
+            resultDiv.className = 'result';
+            resultDiv.innerHTML = `
+              <h3>Student Details</h3>
+              <div class="result-item"><strong>Name:</strong> ${data.name}</div>
+              <div class="result-item"><strong>Roll Number:</strong> ${data.roll}</div>
+              <div class="result-item"><strong>Number of Subjects:</strong> ${Object.keys(data.subjects).length}</div>
+              <div class="result-item">${subjectsHtml}</div>
+              <div class="result-item"><strong>Total Marks:</strong> ${data.total}</div>
+              <div class="result-item"><strong>Average:</strong> ${data.average}</div>
+              <div class="result-item"><strong>Grade:</strong> ${data.grade}</div>
+              <div class="result-item"><strong>Attendance Percentage:</strong> ${data.attendance_percentage}%</div>
+              <div class="result-item">${weeklyHtml}</div>
+              <div class="result-item"><strong>Weekly Attendance %:</strong> ${data.weekly_percentage}%</div>
+            `;
+          } else {
+            resultDiv.className = 'result error';
+            resultDiv.innerHTML = '<strong>âŒ Error:</strong> ' + (data.message || 'Student not found');
+          }
+        })
+        .catch(error => {
+          resultDiv.className = 'result error';
+          resultDiv.innerHTML = '<strong>âŒ Error:</strong> Failed to fetch student data. Make sure the server is running on http://localhost:5000';
+          console.error('Error:', error);
+        });
+    }
+
+    document.getElementById('studentId').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        findStudent();
+      }
+    });
+
+    function renderStudentsData(list) {
+      const container = document.getElementById('allStudents');
+      if (!list || list.length === 0) {
+        container.innerHTML = '<div class="loading">No students found.</div>';
+        return;
+      }
+      let rows = '';
+      list.forEach(s => {
+        const subjectCount = s.subjects ? Object.keys(s.subjects).length : 0;
+        rows += `
+          <tr>
+            <td>${s.roll}</td>
+            <td>${s.name}</td>
+            <td>${subjectCount}</td>
+            <td>${s.total ?? ''}</td>
+            <td>${s.average ?? ''}</td>
+            <td>${s.grade ?? ''}</td>
+          </tr>
+        `;
+      });
+      container.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Roll</th>
+              <th>Name</th>
+              <th>Subjects</th>
+              <th>Total</th>
+              <th>Average</th>
+              <th>Grade</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function loadStudentsData() {
+      fetch('/api/all-students')
+        .then(response => response.json())
+        .then(data => {
+          if (Array.isArray(data)) {
+            renderStudentsData(data);
+            return;
+          }
+          const container = document.getElementById('allStudents');
+          const message = data && data.message ? data.message : 'Unexpected response from server.';
+          container.innerHTML = `<div class="loading">Failed to load students: ${message}</div>`;
+        })
+        .catch(() => {
+          const container = document.getElementById('allStudents');
+          container.innerHTML = '<div class="loading">Failed to load students. Is the server running?</div>';
+        });
+    }
+
+    loadStudentsData();
+
+    const menuItems = document.querySelectorAll('#menu li');
+    const sections = document.querySelectorAll('.section');
+    menuItems.forEach(item => {
+      item.addEventListener('click', (event) => {
+        event.preventDefault();
+        const target = item.getAttribute('data-target');
+        menuItems.forEach(i => i.classList.remove('active'));
+        item.classList.add('active');
+        sections.forEach(section => {
+          section.classList.toggle('active', section.id === target);
+        });
+      });
+    });
+  </script>
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</body>
+</html>

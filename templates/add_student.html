@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Student Details</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f2f4f7;
+            --card: #ffffff;
+            --text: #0d0e0d;
+            --muted: #6b6f76;
+            --accent: #e66f14;
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            background: var(--bg);
+            margin: 0;
+            padding: 24px;
+            color: var(--text);
+        }
+
+        header {
+            background: #0d0e0d;
+            color: #f7f7f7;
+            padding: 16px 24px;
+            text-align: center;
+            border-radius: 14px;
+            margin: 0 auto 20px;
+            max-width: 860px;
+        }
+        
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            background: var(--card);
+            padding: 24px;
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+        }
+        
+        h1 {
+            text-align: center;
+            color: var(--text);
+        }
+        
+        .form-section {
+            margin-bottom: 20px;
+            padding: 16px;
+            background: #f9fafb;
+            border-radius: 12px;
+            border: 1px solid #e2e5e9;
+        }
+        
+        .form-section h3 {
+            margin-top: 0;
+            color: var(--text);
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 10px;
+        }
+        
+        .student-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        
+        .student-form label {
+            color: var(--muted);
+            font-weight: bold;
+            grid-column: 1;
+        }
+        
+        .student-form input {
+            grid-column: 2;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        
+        .full-width {
+            grid-column: span 2;
+        }
+        
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        
+        .subject-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .subject-item label {
+            margin: 0;
+            color: var(--muted);
+            font-weight: bold;
+        }
+        
+        .subject-item input {
+            margin: 0;
+        }
+        
+        button {
+            grid-column: span 2;
+            padding: 12px;
+            font-weight: bold;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        button:hover {
+            background-color: #45a049;
+        }
+        
+        .message {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 4px;
+            display: none;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .message.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .back-button {
+            background-color: #2f80ed;
+            margin-top: 10px;
+        }
+        
+        .back-button:hover {
+            background-color: #1b66c9;
+        }
+
+        .attendance-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .attendance-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .attendance-row label {
+            margin: 0;
+            color: var(--muted);
+            font-weight: bold;
+        }
+
+        .attendance-row select {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Student Data Entry</h1>
+    </header>
+    <div class="container">
+        <h1>Add Student Details</h1>
+        
+        <div class="form-section">
+            <h3>Student Information</h3>
+            <form id="studentForm" class="student-form">
+                <label>Student Name:</label>
+                <input type="text" id="studentName" placeholder="Enter Name" required>
+                
+                <label>Roll Number:</label>
+                <input type="text" id="studentRoll" placeholder="Enter Roll Number" required>
+                
+                <label style="grid-column: 1;">Subject Marks:</label>
+                <div style="grid-column: 2;">
+                    <div class="subjects-grid">
+                        <div class="subject-item">
+                            <label>SUB 1:</label>
+                            <input type="number" id="sub1" min="0" max="100" placeholder="Marks">
+                        </div>
+                        <div class="subject-item">
+                            <label>SUB 2:</label>
+                            <input type="number" id="sub2" min="0" max="100" placeholder="Marks">
+                        </div>
+                        <div class="subject-item">
+                            <label>SUB 3:</label>
+                            <input type="number" id="sub3" min="0" max="100" placeholder="Marks">
+                        </div>
+                        <div class="subject-item">
+                            <label>SUB 4:</label>
+                            <input type="number" id="sub4" min="0" max="100" placeholder="Marks">
+                        </div>
+                        <div class="subject-item">
+                            <label>SUB 5:</label>
+                            <input type="number" id="sub5" min="0" max="100" placeholder="Marks">
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="submit" class="full-width">Save Student Data</button>
+            </form>
+        </div>
+
+        <div class="form-section">
+            <h3>Weekly Attendance (Last 7 Days)</h3>
+            <div id="attendanceGrid" class="attendance-grid"></div>
+        </div>
+        
+        <div id="message" class="message"></div>
+        
+        <button class="back-button full-width" onclick="window.location.href='/'">Back to Home</button>
+    </div>
+
+    <script>
+        function buildAttendanceRows() {
+            const grid = document.getElementById('attendanceGrid');
+            const today = new Date();
+            const rows = [];
+            for (let i = 6; i >= 0; i--) {
+                const d = new Date(today);
+                d.setDate(today.getDate() - i);
+                const iso = d.toISOString().slice(0, 10);
+                rows.push(`
+                    <div class="attendance-row">
+                        <label>${iso}:</label>
+                        <select data-date="${iso}" required>
+                            <option value="">Select</option>
+                            <option value="Present">Present</option>
+                            <option value="Absent">Absent</option>
+                        </select>
+                    </div>
+                `);
+            }
+            grid.innerHTML = rows.join('');
+        }
+
+        buildAttendanceRows();
+
+        document.getElementById('studentForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('studentName').value.trim();
+            const roll = document.getElementById('studentRoll').value.trim();
+            
+            if (!name || !roll) {
+                showMessage('❌ Please fill in all required fields', 'error');
+                return;
+            }
+            
+            const subjects = {
+                'SUB1': document.getElementById('sub1').value || 0,
+                'SUB2': document.getElementById('sub2').value || 0,
+                'SUB3': document.getElementById('sub3').value || 0,
+                'SUB4': document.getElementById('sub4').value || 0,
+                'SUB5': document.getElementById('sub5').value || 0
+            };
+
+            const attendanceSelections = Array.from(document.querySelectorAll('#attendanceGrid select'));
+            const attendance = attendanceSelections.map(select => ({
+                date: select.getAttribute('data-date'),
+                status: select.value
+            }));
+
+            if (attendance.some(a => !a.status)) {
+                showMessage('❌ Please select attendance for all 7 days', 'error');
+                return;
+            }
+            
+            try {
+                const addStudentResponse = await fetch('/api/student', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name: name,
+                        roll: roll
+                    })
+                });
+                
+                const addStudentData = await addStudentResponse.json();
+                
+                if (!addStudentData.success) {
+                    showMessage('❌ ' + addStudentData.message, 'error');
+                    return;
+                }
+                
+                const marksResponse = await fetch('/api/marks', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        roll: roll,
+                        subjects: subjects
+                    })
+                });
+                
+                const marksData = await marksResponse.json();
+                
+                if (marksData.success) {
+                    for (const entry of attendance) {
+                        await fetch('/api/attendance', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                roll: roll,
+                                status: entry.status,
+                                date: entry.date
+                            })
+                        });
+                    }
+                    showMessage('✅ Student added successfully with marks!', 'success');
+                    document.getElementById('studentForm').reset();
+                    setTimeout(() => {
+                        window.location.href = '/';
+                    }, 2000);
+                } else {
+                    showMessage('❌ ' + marksData.message, 'error');
+                }
+            } catch (error) {
+                showMessage('❌ Error: ' + error.message, 'error');
+                console.error('Error:', error);
+            }
+        });
+        
+        function showMessage(message, type) {
+            const messageDiv = document.getElementById('message');
+            messageDiv.textContent = message;
+            messageDiv.className = 'message ' + type;
+            messageDiv.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
